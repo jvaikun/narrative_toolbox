@@ -74,7 +74,7 @@ func _on_btn_parse_pressed() -> void:
 			event_obj = load("res://addons/timeline_edit/events/event_branch.tscn")
 		if event is EventClear:
 			event_obj = load("res://addons/timeline_edit/events/event_clear.tscn")
-		if event is EventCondition:
+		if event is EventPopup:
 			event_obj = load("res://addons/timeline_edit/events/event_condition.tscn")
 		if event is EventEnd:
 			event_obj = load("res://addons/timeline_edit/events/event_end.tscn")
@@ -82,7 +82,7 @@ func _on_btn_parse_pressed() -> void:
 			event_obj = load("res://addons/timeline_edit/events/event_image.tscn")
 		if event is EventJump:
 			event_obj = load("res://addons/timeline_edit/events/event_jump.tscn")
-		if event is EventSetVar:
+		if event is EventVarSet:
 			event_obj = load("res://addons/timeline_edit/events/event_setvar.tscn")
 		if event is EventTag:
 			event_obj = load("res://addons/timeline_edit/events/event_tag.tscn")

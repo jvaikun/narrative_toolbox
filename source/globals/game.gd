@@ -1,8 +1,10 @@
 extends Node
 
 const ROOM_PATH = "res://data/rooms/%s.tres"
-const ITEM_PATH = "res://data/items/%s.tres"
 const ENEMY_PATH = "res://data/enemies/%s.tres"
+const GOAL_PATH = "res://data/goals/%s.tres"
+const PEOPLE_PATH = "res://data/people/%s.tres"
+const ITEM_PATH = "res://data/items/%s.tres"
 const ATLASES = {
 	"player": {
 		"path": "res://ui/textures/atlas_player.tres",
@@ -18,12 +20,12 @@ const ATLASES = {
 	}
 }
 const DICE_TEXTURES = [
-	"res://mansion/main/textures/dice_1.png",
-	"res://mansion/main/textures/dice_2.png",
-	"res://mansion/main/textures/dice_3.png",
-	"res://mansion/main/textures/dice_4.png",
-	"res://mansion/main/textures/dice_5.png",
-	"res://mansion/main/textures/dice_6.png",
+	"res://demo1/main/textures/dice_1.png",
+	"res://demo1/main/textures/dice_2.png",
+	"res://demo1/main/textures/dice_3.png",
+	"res://demo1/main/textures/dice_4.png",
+	"res://demo1/main/textures/dice_5.png",
+	"res://demo1/main/textures/dice_6.png",
 ]
 
 var player : Dictionary = {
@@ -35,6 +37,8 @@ var player : Dictionary = {
 }
 
 var stamina_max : int = 0
+var goals : Array = []
+var people : Array = []
 var inventory : Array = ["magnum", "knife", "sandwich"]
 var rations : int = 10
 
@@ -78,7 +82,7 @@ func set_audio(val : float, type : String):
 
 
 func new_game():
-	get_tree().change_scene_to_file("res://mansion/main/main.tscn")
+	get_tree().change_scene_to_file("res://demo1/main/main.tscn")
 
 
 func load_game(_slot : int):

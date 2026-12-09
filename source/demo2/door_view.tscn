@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://b6o8hid6wysjd"]
+
+[ext_resource type="Script" uid="uid://chamkkoxvs1an" path="res://demo2/door_view.gd" id="1_pq3gc"]
+[ext_resource type="Texture2D" uid="uid://cgwxxoa8vnd8c" path="res://demo2/textures/door_wood_handle.png" id="2_tscl4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k56px"]
+shading_mode = 0
+albedo_texture = ExtResource("2_tscl4")
+
+[sub_resource type="QuadMesh" id="QuadMesh_wp5od"]
+size = Vector2(1, 2)
+
+[sub_resource type="Animation" id="Animation_5wtwx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1, 1.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_a87m8"]
+resource_name = "door_open"
+length = 3.0000000000000004
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 1.5), Vector3(0, 1, 1.25), Vector3(0, 1, 1.25), Vector3(0, 1, -0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.2617994, 0), Vector3(0, 1.4835298, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4fpbl"]
+_data = {
+&"RESET": SubResource("Animation_5wtwx"),
+&"door_open": SubResource("Animation_a87m8")
+}
+
+[node name="DoorView" type="ColorRect" unique_id=1193965571]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_pq3gc")
+
+[node name="Container" type="SubViewportContainer" parent="." unique_id=2074293346]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubView" type="SubViewport" parent="Container" unique_id=154945997]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(40, 40)
+render_target_update_mode = 4
+
+[node name="Pivot" type="Node3D" parent="Container/SubView" unique_id=1582260536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Quad" type="MeshInstance3D" parent="Container/SubView/Pivot" unique_id=1135226799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0)
+material_override = SubResource("StandardMaterial3D_k56px")
+mesh = SubResource("QuadMesh_wp5od")
+
+[node name="Camera" type="Camera3D" parent="Container/SubView" unique_id=11969964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.5)
+
+[node name="Anim" type="AnimationPlayer" parent="Container/SubView" unique_id=936267241]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_4fpbl")

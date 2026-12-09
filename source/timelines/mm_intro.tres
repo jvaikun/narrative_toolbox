@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ij04u2lyxl0" path="res://timelines/textures/npc_partner.png" id="5_jefor"]
 [ext_resource type="Script" uid="uid://dkfdnmlrdhh5u" path="res://classes/timeline/choice_branch.gd" id="6_xbfat"]
 [ext_resource type="Script" uid="uid://5e50cn5p01dd" path="res://classes/timeline/event_choice.gd" id="7_uhd8p"]
-[ext_resource type="PackedScene" uid="uid://5s5ph6dh0rpo" path="res://mansion/main/popup.tscn" id="8_45uem"]
+[ext_resource type="PackedScene" uid="uid://5s5ph6dh0rpo" path="res://demo1/main/popup.tscn" id="8_45uem"]
 [ext_resource type="Texture2D" uid="uid://bledl0utey0dd" path="res://timelines/textures/square.png" id="8_54phy"]
 [ext_resource type="Script" uid="uid://c702wmxhq83je" path="res://classes/timeline/timeline.gd" id="9_45uem"]
 [ext_resource type="Script" uid="uid://cigq5mlkcihy4" path="res://classes/timeline/event_popup.gd" id="9_ri352"]

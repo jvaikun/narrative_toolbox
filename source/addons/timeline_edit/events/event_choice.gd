@@ -21,7 +21,7 @@ func set_data(value):
 			event_obj = load("res://addons/timeline_edit/events/event_branch.tscn")
 		if data.events[i] is EventClear:
 			event_obj = load("res://addons/timeline_edit/events/event_clear.tscn")
-		if data.events[i] is EventCondition:
+		if data.events[i] is EventPopup:
 			event_obj = load("res://addons/timeline_edit/events/event_condition.tscn")
 		if data.events[i] is EventEnd:
 			event_obj = load("res://addons/timeline_edit/events/event_end.tscn")
@@ -29,7 +29,7 @@ func set_data(value):
 			event_obj = load("res://addons/timeline_edit/events/event_image.tscn")
 		if data.events[i] is EventJump:
 			event_obj = load("res://addons/timeline_edit/events/event_jump.tscn")
-		if data.events[i] is EventSetVar:
+		if data.events[i] is EventVarSet:
 			event_obj = load("res://addons/timeline_edit/events/event_setvar.tscn")
 		if data.events[i] is EventTag:
 			event_obj = load("res://addons/timeline_edit/events/event_tag.tscn")

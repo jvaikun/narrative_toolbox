@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Room" format=3 uid="uid://coqynu82kpduh"]
 
-[ext_resource type="Texture2D" uid="uid://c5i1ei6onywy3" path="res://mansion/title/bg_title.png" id="1_nwy10"]
+[ext_resource type="Texture2D" uid="uid://c5i1ei6onywy3" path="res://demo1/title/bg_title.png" id="1_nwy10"]
 [ext_resource type="Script" uid="uid://0roridvigmn0" path="res://classes/room.gd" id="1_png60"]
 [ext_resource type="Resource" uid="uid://d2d0qlrthfod7" path="res://timelines/adv_outside.tres" id="3_2cotd"]
 
